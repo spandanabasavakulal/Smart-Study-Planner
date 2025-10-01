@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Study Planner</title>
+
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button class="toggle-theme" id="toggle-theme"><i class="fa-solid fa-moon"></i></button>
+  <h1>📚 Smart Study Planner</h1>
+
+  <!-- Task Form -->
+  <form id="task-form">
+    <label for="title">Study Task / Goal:</label>
+    <input type="text" id="title" required placeholder="Enter task name" />
+    <label for="desc">Description:</label>
+    <textarea id="desc" rows="3" placeholder="Optional notes or details"></textarea>
+    <label for="due-date">Due Date:</label>
+    <input type="date" id="due-date" required />
+    <label for="priority">Priority:</label>
+    <select id="priority" required>
+      <option value="Low">Low</option>
+      <option value="Normal" selected>Normal</option>
+      <option value="High">High</option>
+    </select>
+    <button type="submit"><i class="fa-solid fa-plus"></i> Add Task</button>
+  </form>
+
+  <!-- Progress -->
+  <div class="progress">
+    <h2>📊 Progress</h2>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+    <p id="progress-text">0% completed</p>
+  </div>
+
+  <!-- Task List -->
+  <div class="task-list">
+    <h2>📝 Your Tasks</h2>
+    <div style="margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <input type="text" id="search-box" placeholder="🔍 Search tasks..." 
+             style="flex:1; padding:8px; border-radius:8px; border:1px solid #ccc;">
+      <select id="filter-box" style="padding:8px; border-radius:8px; border:1px solid #ccc;">
+        <option value="all">All Tasks</option>
+        <option value="completed">✅ Completed</option>
+        <option value="pending">🕒 Pending</option>
+        <option value="High">🔥 High Priority</option>
+        <option value="Normal">⚡ Normal Priority</option>
+        <option value="Low">🌱 Low Priority</option>
+      </select>
+    </div>
+    <div id="tasks-container"></div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline">
+    <h2>🕒 Visual Timeline</h2>
+    <ul class="timeline-list" id="timeline-list"></ul>
+  </div>
+
+  <!-- JS -->
+  <script src="script.js" defer></script>
+</body>
+</html>
